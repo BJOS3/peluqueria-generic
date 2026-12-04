@@ -29,9 +29,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script type="application/ld+json">
   {
@@ -72,14 +70,14 @@
   <!-- Barra de navegación superior -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-2.5 text-espresso font-semibold tracking-tight shrink-0">
-        <span class="w-9 h-9 rounded-full bg-rosewood text-white flex items-center justify-center font-display text-lg">T</span>
+      <a href="#inicio" class="flex items-center gap-2.5 text-espresso font-semibold tracking-tight shrink-0" aria-label="Ir al inicio">
+        <img src="assets/logo.webp" alt="Logo Peluquería Tu Estilo" class="h-10 w-10 rounded-full object-cover border border-stone-200 bg-white">
         <span class="text-base sm:text-lg">Peluquería <span class="text-rosewood">Tu Estilo</span></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
         <a href="#servicios" class="hover:text-rosewood transition-colors whitespace-nowrap">Servicios</a>
-        <a href="#portafolio" class="hover:text-rosewood transition-colors whitespace-nowrap">Portafolio</a>
+        <a href="#especialidades" class="hover:text-rosewood transition-colors whitespace-nowrap">Especialidades</a>
         <a href="#equipo" class="hover:text-rosewood transition-colors whitespace-nowrap">Equipo</a>
         <a href="#resenas" class="hover:text-rosewood transition-colors whitespace-nowrap">Reseñas</a>
         <a href="#ubicacion" class="hover:text-rosewood transition-colors whitespace-nowrap">Ubicación</a>
@@ -97,8 +95,8 @@
     </div>
 
     <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-cream px-4 py-3 space-y-1">
-      <a href="#servicios" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Servicios y Tarifas</a>
-      <a href="#portafolio" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Portafolio y Antes/Después</a>
+      <a href="#servicios" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Servicios</a>
+      <a href="#especialidades" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Especialidades del Salón</a>
       <a href="#equipo" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Equipo de Estilistas</a>
       <a href="#resenas" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Reseñas Google Maps</a>
       <a href="#faq" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Políticas y Preguntas</a>
@@ -107,10 +105,10 @@
   </header>
 
   <main>
-    <!-- 1. Cabecera (Hero) -->
-    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:py-16">
+    <!-- 1. Cabecera (Hero sin fotos) -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:py-16">
       <div class="grid md:grid-cols-12 gap-8 md:gap-10 items-center">
-        <div class="md:col-span-6 space-y-5">
+        <div class="md:col-span-7 space-y-5">
           <div class="inline-flex flex-wrap items-center gap-2 text-sm font-medium text-rosewood bg-rosewood/10 px-3.5 py-1.5 rounded-full">
             <i data-lucide="star" class="w-4 h-4 fill-current"></i>
             <span>4.9 ★ en Google Maps (104 reseñas) · Melipilla</span>
@@ -134,33 +132,32 @@
               <span>Consultar por WhatsApp</span>
             </a>
           </div>
-
-          <div class="pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm text-stone-600 border-t border-stone-200">
-            <div class="flex items-center gap-2">
-              <i data-lucide="map-pin" class="w-4 h-4 text-rosewood shrink-0"></i>
-              <span>Florencio Astudillo 728</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="clock" class="w-4 h-4 text-rosewood shrink-0"></i>
-              <span>Lun–Dom 9:00–19:00</span>
-            </div>
-            <div class="flex items-center gap-2 col-span-2 sm:col-span-1">
-              <i data-lucide="credit-card" class="w-4 h-4 text-rosewood shrink-0"></i>
-              <span>Débito y pago NFC</span>
-            </div>
-          </div>
         </div>
 
-        <div class="md:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden shadow-lg bg-sand aspect-[16/10] sm:aspect-[16/9]">
-            <img src="assets/salon-hero.webp" alt="Interior luminoso de Peluquería Tu Estilo en Melipilla" class="w-full h-full object-cover">
-            <div class="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto bg-white/95 backdrop-blur px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-3">
-              <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <div class="md:col-span-5">
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+            <h2 class="font-display text-xl font-bold text-espresso">Información rápida del salón</h2>
+            <div class="space-y-3 text-sm text-stone-700">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-rosewood shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-espresso">Florencio Astudillo 728</div>
+                  <div class="text-stone-500">9590104 Melipilla, Región Metropolitana</div>
+                </div>
               </div>
-              <div class="text-xs sm:text-sm">
-                <div class="font-semibold text-espresso">Wi-Fi gratis · Negocio liderado por mujeres</div>
-                <div class="text-stone-600">Atención recomendada con cita previa</div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="clock" class="w-5 h-5 text-rosewood shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-espresso">Lunes a Domingo · 09:00 a 19:00</div>
+                  <div class="text-stone-500">Atención recomendada con cita previa</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="credit-card" class="w-5 h-5 text-rosewood shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-espresso">Débito, NFC y Efectivo</div>
+                  <div class="text-stone-500">Wi-Fi gratis · Negocio liderado por mujeres</div>
+                </div>
               </div>
             </div>
           </div>
@@ -168,16 +165,16 @@
       </div>
     </section>
 
-    <!-- 2. Menú de Servicios -->
+    <!-- 2. Menú de Servicios (sin precios) -->
     <section id="servicios" class="bg-white border-y border-stone-200 py-14 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Catálogo de Servicios</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Servicios, tiempos estimados y tarifas</h2>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Servicios y tiempos estimados</h2>
           </div>
           <p class="text-sm text-stone-600 max-w-md">
-            Valores referenciales en pesos chilenos (editables en <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">js/config.js</code>). El valor final en color o alisados se confirma según largo y densidad.
+            Selecciona una categoría para revisar lo que incluye cada atención y su duración aproximada.
           </p>
         </div>
 
@@ -186,57 +183,17 @@
       </div>
     </section>
 
-    <!-- 3. Portafolio Real + Antes y Después -->
-    <section id="portafolio" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <!-- 3. Especialidades (sin fotos) -->
+    <section id="especialidades" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Resultados Reales</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Portafolio y comparativa Antes / Después</h2>
+          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Nuestras Especialidades</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Trabajos destacados del salón</h2>
         </div>
         <a href="https://www.facebook.com/peluqueriatuestilomelipilla/" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 text-sm font-semibold text-rosewood hover:text-rosewoodDark">
           <i data-lucide="external-link" class="w-4 h-4"></i>
-          <span>Ver últimos trabajos en Facebook</span>
+          <span>Ver trabajos publicados en Facebook</span>
         </a>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 mb-10 shadow-sm">
-        <div class="grid lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7">
-            <div id="ba-slider-box" class="ba-container rounded-xl aspect-[4/3] bg-stone-100">
-              <img src="assets/alisado-antes.webp" alt="Cabello antes del alisado fotónico" class="w-full h-full object-cover" loading="lazy">
-              <div id="ba-after-wrap" class="ba-after-wrap" style="clip-path: inset(0 0 0 50%);">
-                <img src="assets/alisado-despues.webp" alt="Cabello después del alisado fotónico premium" class="w-full h-full object-cover" loading="lazy">
-              </div>
-              <div id="ba-divider" class="ba-divider" style="left: 50%;"></div>
-              <div id="ba-handle" class="ba-handle" style="left: 50%;">
-                <i data-lucide="move-horizontal" class="w-5 h-5"></i>
-              </div>
-              <span class="absolute top-3 left-3 bg-espresso/80 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Antes</span>
-              <span class="absolute top-3 right-3 bg-rosewood/90 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Después</span>
-            </div>
-            <div class="mt-3 flex items-center gap-3">
-              <label for="ba-range" class="text-xs font-medium text-stone-600 shrink-0">Desliza para comparar:</label>
-              <input id="ba-range" type="range" min="5" max="95" value="50" class="w-full accent-rosewood cursor-pointer" aria-label="Comparar antes y después del alisado fotónico">
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 space-y-4">
-            <span class="inline-block text-xs font-semibold bg-rosewood/10 text-rosewood px-3 py-1 rounded-full">Servicio Estrella</span>
-            <h3 class="font-display text-2xl font-bold text-espresso">Alisado Fotónico Premium</h3>
-            <p class="text-stone-700">
-              Controla el frizz, sella la cutícula y aporta brillo espejo desde la primera sesión. Incluye evaluación capilar previa y guía de cuidados en casa para prolongar el resultado.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button id="book-alisado-btn" type="button" class="touch-target px-5 py-3 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
-                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                <span>Agendar Alisado Fotónico</span>
-              </button>
-              <a href="https://wa.me/56937378441?text=Hola%2C%20vi%20el%20antes%20y%20despu%C3%A9s%20del%20Alisado%20Fot%C3%B3nico%20en%20la%20web%20y%20quiero%20agendar%20una%20evaluaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-3 rounded-full border border-stone-300 hover:bg-sand text-espresso text-sm font-semibold transition-colors inline-flex items-center gap-2">
-                <span>Evaluación por WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div id="portfolio-filters" class="flex flex-wrap gap-2 mb-6">
@@ -460,37 +417,19 @@
       </div>
     </section>
 
-    <!-- 7. Módulos Opcionales: Gift Cards, Políticas y FAQ -->
+    <!-- 7. Políticas y Preguntas Frecuentes (sin Gift Cards) -->
     <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       <div class="grid lg:grid-cols-12 gap-10">
         <div class="lg:col-span-5 space-y-6">
           <div>
-            <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Valor Agregado</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Gift Cards y Cuidados Previos</h2>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-lg text-espresso">Tarjeta de Regalo Digital</h3>
-              <i data-lucide="gift" class="w-5 h-5 text-rosewood"></i>
-            </div>
-            <p class="text-sm text-stone-700">
-              Regala una sesión de Alisado Fotónico, hidratación profunda o cambio de look en Melipilla. Se coordina por WhatsApp y se entrega en formato digital lista para regalar.
-            </p>
-            <div class="grid grid-cols-3 gap-2 text-center text-sm font-semibold">
-              <span class="py-2 rounded-lg bg-sand text-espresso">$25.000</span>
-              <span class="py-2 rounded-lg bg-sand text-espresso">$45.000</span>
-              <span class="py-2 rounded-lg bg-sand text-espresso">$70.000</span>
-            </div>
-            <a href="https://wa.me/56937378441?text=Hola%2C%20me%20interesa%20comprar%20una%20Gift%20Card%20de%20Peluquer%C3%ADa%20Tu%20Estilo." target="_blank" rel="noopener noreferrer" class="touch-target w-full py-2.5 rounded-full border border-rosewood text-rosewood hover:bg-rosewood hover:text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
-              <span>Solicitar Gift Card por WhatsApp</span>
-            </a>
+            <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Información Útil</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Políticas de Reserva y Cuidados Previos</h2>
           </div>
 
           <div class="bg-sand/70 rounded-2xl p-6 space-y-3">
             <h3 class="font-bold text-base text-espresso flex items-center gap-2">
               <i data-lucide="info" class="w-4 h-4 text-rosewood"></i>
-              <span>Cuidados previos a tu cita</span>
+              <span>Recomendaciones antes de tu cita</span>
             </h3>
             <ul class="text-sm text-stone-700 space-y-2 list-disc pl-5">
               <li>Para diagnósticos de color o alisados, acude idealmente con cabello limpio y sin aceites pesados.</li>
@@ -507,7 +446,7 @@
       </div>
     </section>
 
-    <!-- 8. Ubicación, Horarios y Mapa Interactivo -->
+    <!-- 8. Ubicación, Horarios y Botones Google Maps / Waze (sin mapa embebido) -->
     <section id="ubicacion" class="bg-white border-t border-stone-200 py-14 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-8">
@@ -516,7 +455,7 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-6">
+          <div class="lg:col-span-6 space-y-6">
             <div class="space-y-3 text-sm text-stone-700">
               <div class="flex items-start gap-3">
                 <i data-lucide="map-pin" class="w-5 h-5 text-rosewood shrink-0 mt-0.5"></i>
@@ -545,7 +484,9 @@
                 <span>Ir con Waze</span>
               </a>
             </div>
+          </div>
 
+          <div class="lg:col-span-6">
             <div class="border border-stone-200 rounded-xl overflow-hidden">
               <table class="w-full text-sm text-left">
                 <thead class="bg-sand text-espresso font-semibold">
@@ -555,19 +496,15 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 text-stone-700">
-                  <tr><td class="px-4 py-2">Lunes a Viernes</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
-                  <tr><td class="px-4 py-2">Sábado</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
-                  <tr><td class="px-4 py-2">Domingo</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
+                  <tr><td class="px-4 py-2.5">Lunes a Viernes</td><td class="px-4 py-2.5 text-right font-medium">09:00 – 19:00</td></tr>
+                  <tr><td class="px-4 py-2.5">Sábado</td><td class="px-4 py-2.5 text-right font-medium">09:00 – 19:00</td></tr>
+                  <tr><td class="px-4 py-2.5">Domingo</td><td class="px-4 py-2.5 text-right font-medium">09:00 – 19:00</td></tr>
                 </tbody>
               </table>
               <div class="bg-stone-50 px-4 py-2 text-xs text-stone-500 border-t border-stone-200">
                 * En días festivos irrenunciables confirmar disponibilidad por WhatsApp.
               </div>
             </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <div id="salon-map" class="w-full h-[340px] sm:h-[400px] rounded-2xl border border-stone-200 overflow-hidden bg-stone-100"></div>
           </div>
         </div>
       </div>
@@ -601,27 +538,6 @@
       <i data-lucide="message-circle" class="w-4 h-4"></i>
       <span>WhatsApp</span>
     </a>
-  </div>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
-      <div class="relative aspect-[4/3] bg-stone-100">
-        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
-        <button id="lightbox-close" type="button" aria-label="Cerrar vista ampliada" class="touch-target absolute top-3 right-3 rounded-full bg-white/95 text-espresso p-2 shadow">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 id="lightbox-title" class="font-bold text-lg text-espresso"></h3>
-          <p id="lightbox-desc" class="text-sm text-stone-600 mt-0.5"></p>
-        </div>
-        <button id="lightbox-book-btn" type="button" class="touch-target px-5 py-2.5 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold shrink-0">
-          Solicitar estilo similar
-        </button>
-      </div>
-    </div>
   </div>
 
   <script src="js/config.js"></script>
