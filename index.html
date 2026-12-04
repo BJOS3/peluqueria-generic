@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peluquería Tu Estilo en Melipilla | Alisado Fotónico, Corte y Cuidado Capilar</title>
+  <meta name="description" content="Peluquería Tu Estilo en Melipilla (Florencio Astudillo 728). Especialistas en alisado fotónico, corte y cuidado capilar. 4.9 ★ en Google Maps. Reserva tu hora online o por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            cream: '#FAF8F5',
+            espresso: '#1C1917',
+            rosewood: '#8C3B32',
+            rosewoodDark: '#6E2B24',
+            sand: '#EFEAE3',
+            gold: '#A67C52'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Peluquería Tu Estilo",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Florencio Astudillo 728",
+      "addressLocality": "Melipilla",
+      "addressRegion": "Región Metropolitana",
+      "postalCode": "9590104",
+      "addressCountry": "CL"
+    },
+    "telephone": "+56937378441",
+    "url": "https://maps.google.com/maps?cid=18405108680627345519",
+    "sameAs": [
+      "https://www.facebook.com/peluqueriatuestilomelipilla/"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "09:00",
+        "closes": "19:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "104"
+    }
+  }
+  </script>
+</head>
+<body class="pb-20 md:pb-0 antialiased">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 text-espresso font-semibold tracking-tight shrink-0">
+        <span class="w-9 h-9 rounded-full bg-rosewood text-white flex items-center justify-center font-display text-lg">T</span>
+        <span class="text-base sm:text-lg">Peluquería <span class="text-rosewood">Tu Estilo</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="#servicios" class="hover:text-rosewood transition-colors whitespace-nowrap">Servicios</a>
+        <a href="#portafolio" class="hover:text-rosewood transition-colors whitespace-nowrap">Portafolio</a>
+        <a href="#equipo" class="hover:text-rosewood transition-colors whitespace-nowrap">Equipo</a>
+        <a href="#resenas" class="hover:text-rosewood transition-colors whitespace-nowrap">Reseñas</a>
+        <a href="#ubicacion" class="hover:text-rosewood transition-colors whitespace-nowrap">Ubicación</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden touch-target px-2.5 rounded-lg border border-stone-300 text-stone-700 flex items-center justify-center">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <a href="#reservar" class="touch-target px-4 py-2.5 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>Reservar Hora</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-cream px-4 py-3 space-y-1">
+      <a href="#servicios" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Servicios y Tarifas</a>
+      <a href="#portafolio" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Portafolio y Antes/Después</a>
+      <a href="#equipo" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Equipo de Estilistas</a>
+      <a href="#resenas" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Reseñas Google Maps</a>
+      <a href="#faq" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Políticas y Preguntas</a>
+      <a href="#ubicacion" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-sand text-stone-800 font-medium">Ubicación y Horarios</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Cabecera (Hero) -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:py-16">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <div class="md:col-span-6 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-sm font-medium text-rosewood bg-rosewood/10 px-3.5 py-1.5 rounded-full">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <span>4.9 ★ en Google Maps (104 reseñas) · Melipilla</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-tight">
+            Peluquería Tu Estilo en Melipilla: Alisado Fotónico, Corte y Cuidado Capilar
+          </h1>
+
+          <p class="text-stone-700 text-base sm:text-lg max-w-xl">
+            Atención cercana, diagnóstico claro y productos profesionales para lograr un cabello brillante y saludable. Ubicados en Florencio Astudillo 728, abiertos de lunes a domingo.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a href="#reservar" class="touch-target px-6 py-3.5 rounded-full bg-rosewood hover:bg-rosewoodDark text-white font-semibold text-center inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+              <span>Reservar Hora Online</span>
+            </a>
+            <a href="https://wa.me/56937378441?text=Hola%2C%20vengo%20desde%20la%20p%C3%A1gina%20web%20de%20Peluquer%C3%ADa%20Tu%20Estilo%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20servicio." target="_blank" rel="noopener noreferrer" class="touch-target px-6 py-3.5 rounded-full border border-stone-300 bg-white hover:bg-sand text-espresso font-semibold text-center inline-flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="message-circle" class="w-5 h-5 text-emerald-700"></i>
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm text-stone-600 border-t border-stone-200">
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-rosewood shrink-0"></i>
+              <span>Florencio Astudillo 728</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-rosewood shrink-0"></i>
+              <span>Lun–Dom 9:00–19:00</span>
+            </div>
+            <div class="flex items-center gap-2 col-span-2 sm:col-span-1">
+              <i data-lucide="credit-card" class="w-4 h-4 text-rosewood shrink-0"></i>
+              <span>Débito y pago NFC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-lg bg-sand aspect-[16/10] sm:aspect-[16/9]">
+            <img src="assets/salon-hero.webp" alt="Interior luminoso de Peluquería Tu Estilo en Melipilla" class="w-full h-full object-cover">
+            <div class="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto bg-white/95 backdrop-blur px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <div class="font-semibold text-espresso">Wi-Fi gratis · Negocio liderado por mujeres</div>
+                <div class="text-stone-600">Atención recomendada con cita previa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Menú de Servicios -->
+    <section id="servicios" class="bg-white border-y border-stone-200 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Catálogo de Servicios</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Servicios, tiempos estimados y tarifas</h2>
+          </div>
+          <p class="text-sm text-stone-600 max-w-md">
+            Valores referenciales en pesos chilenos (editables en <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">js/config.js</code>). El valor final en color o alisados se confirma según largo y densidad.
+          </p>
+        </div>
+
+        <div id="service-tabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Categorías de servicios"></div>
+        <div id="service-list" class="grid md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 3. Portafolio Real + Antes y Después -->
+    <section id="portafolio" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Resultados Reales</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Portafolio y comparativa Antes / Después</h2>
+        </div>
+        <a href="https://www.facebook.com/peluqueriatuestilomelipilla/" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 text-sm font-semibold text-rosewood hover:text-rosewoodDark">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span>Ver últimos trabajos en Facebook</span>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 mb-10 shadow-sm">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div id="ba-slider-box" class="ba-container rounded-xl aspect-[4/3] bg-stone-100">
+              <img src="assets/alisado-antes.webp" alt="Cabello antes del alisado fotónico" class="w-full h-full object-cover" loading="lazy">
+              <div id="ba-after-wrap" class="ba-after-wrap" style="clip-path: inset(0 0 0 50%);">
+                <img src="assets/alisado-despues.webp" alt="Cabello después del alisado fotónico premium" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div id="ba-divider" class="ba-divider" style="left: 50%;"></div>
+              <div id="ba-handle" class="ba-handle" style="left: 50%;">
+                <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+              </div>
+              <span class="absolute top-3 left-3 bg-espresso/80 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Antes</span>
+              <span class="absolute top-3 right-3 bg-rosewood/90 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Después</span>
+            </div>
+            <div class="mt-3 flex items-center gap-3">
+              <label for="ba-range" class="text-xs font-medium text-stone-600 shrink-0">Desliza para comparar:</label>
+              <input id="ba-range" type="range" min="5" max="95" value="50" class="w-full accent-rosewood cursor-pointer" aria-label="Comparar antes y después del alisado fotónico">
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block text-xs font-semibold bg-rosewood/10 text-rosewood px-3 py-1 rounded-full">Servicio Estrella</span>
+            <h3 class="font-display text-2xl font-bold text-espresso">Alisado Fotónico Premium</h3>
+            <p class="text-stone-700">
+              Controla el frizz, sella la cutícula y aporta brillo espejo desde la primera sesión. Incluye evaluación capilar previa y guía de cuidados en casa para prolongar el resultado.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="book-alisado-btn" type="button" class="touch-target px-5 py-3 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>Agendar Alisado Fotónico</span>
+              </button>
+              <a href="https://wa.me/56937378441?text=Hola%2C%20vi%20el%20antes%20y%20despu%C3%A9s%20del%20Alisado%20Fot%C3%B3nico%20en%20la%20web%20y%20quiero%20agendar%20una%20evaluaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-3 rounded-full border border-stone-300 hover:bg-sand text-espresso text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                <span>Evaluación por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="portfolio-filters" class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-filter="todos" class="portfolio-filter-btn touch-target px-4 py-2 rounded-full text-sm font-semibold bg-espresso text-white">Todos</button>
+        <button type="button" data-filter="alisados" class="portfolio-filter-btn touch-target px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-sand">Alisados</button>
+        <button type="button" data-filter="cortes" class="portfolio-filter-btn touch-target px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-sand">Cortes y Ondas</button>
+        <button type="button" data-filter="color" class="portfolio-filter-btn touch-target px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-sand">Color y Tratamientos</button>
+      </div>
+
+      <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. Equipo de Estilistas -->
+    <section id="equipo" class="bg-sand/60 border-y border-stone-200 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Equipo Profesional</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Atención personalizada y asesoría clara</h2>
+          <p class="text-stone-700 mt-2">Elige directamente con quién quieres atenderte al momento de reservar tu hora.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 rounded-full bg-rosewood text-white flex items-center justify-center font-display text-2xl font-bold shrink-0">M</div>
+              <div>
+                <h3 class="text-xl font-bold text-espresso">Maribel</h3>
+                <p class="text-sm font-semibold text-rosewood">Estilista Principal · Alisado Fotónico y Cuidado Capilar</p>
+                <p class="text-stone-700 text-sm mt-2">
+                  Reconocida por nuestras clientas en Google Maps por su trato cercano, explicaciones claras durante el diagnóstico y recomendaciones prácticas para cuidar el cabello en casa.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+              <span class="text-xs font-medium text-stone-500">Disponible Lunes a Domingo</span>
+              <button type="button" data-stylist="Maribel" class="select-stylist-btn touch-target px-4 py-2 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold transition-colors">
+                Reservar con Maribel
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 rounded-full bg-stone-200 text-espresso flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-espresso">Equipo de Salón Tu Estilo</h3>
+                <p class="text-sm font-semibold text-stone-600">Cortes · Peinados para Eventos · Maquillaje · Colorimetría</p>
+                <p class="text-stone-700 text-sm mt-2">
+                  Si buscas el primer bloque disponible para corte de dama, caballero, niño o peinado social, asignamos automáticamente a la estilista disponible en tu horario.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+              <span class="text-xs font-medium text-stone-500">Asignación rápida de sillón</span>
+              <button type="button" data-stylist="Cualquier disponible" class="select-stylist-btn touch-target px-4 py-2 rounded-full border border-stone-300 hover:bg-sand text-espresso text-sm font-semibold transition-colors">
+                Cualquier disponible
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Prueba Social -->
+    <section id="resenas" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Prueba Social Verificada</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">4.9 ★ en Google Maps con 104 reseñas</h2>
+        </div>
+        <a href="https://maps.google.com/maps?cid=18405108680627345519" target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-2.5 rounded-full border border-stone-300 bg-white hover:bg-sand text-sm font-semibold text-espresso inline-flex items-center gap-2 transition-colors">
+          <i data-lucide="external-link" class="w-4 h-4 text-rosewood"></i>
+          <span>Ver todas las reseñas en Google Maps</span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-stone-700 text-sm italic">
+              “Trabaja con muy buenos productos, quedé encantada con mi alisado fotónico, la srta Maribel muy simpática y muy clara en sus comentarios, además te guía, como estilista te da tips de los cuidados que tienes que tener.”
+            </p>
+          </div>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-100">Reseña en Google Maps · Julio 2024</div>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-stone-700 text-sm italic">
+              “Hola hoy me realicé el alisado fotónico premium .. quedé encantada con el resultado.. mi pelo se ve muy brillante y saludable .. nunca otro alisado había logrado ese brillo y sedosidad .. la atención un 10/10 .. me sentí muy acogida.”
+            </p>
+          </div>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-100">Reseña en Google Maps · Marzo 2024</div>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-stone-700 text-sm italic">
+              “El corte de pelo más barato que en el centro y buena mano.”
+            </p>
+          </div>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-100">Reseña en Google Maps · Marzo 2024</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Sistema de Reservas Online 24/7 -->
+    <section id="reservar" class="bg-espresso text-white py-14 md:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-sm font-semibold text-amber-300 uppercase tracking-wider mb-1">Agenda Online 24/7</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Reserva tu hora en 4 pasos</h2>
+          <p class="text-stone-300 mt-2 text-sm sm:text-base">Selecciona servicio, profesional, fecha y horario disponible. Confirmación inmediata en pantalla y envío opcional por WhatsApp.</p>
+        </div>
+
+        <div class="bg-white text-espresso rounded-2xl p-5 sm:p-8 shadow-xl">
+          <form id="booking-form" class="space-y-6" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="book-category" class="block text-sm font-semibold text-stone-800 mb-1.5">1. Categoría</label>
+                <select id="book-category" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood"></select>
+              </div>
+              <div>
+                <label for="book-service" class="block text-sm font-semibold text-stone-800 mb-1.5">Servicio específico</label>
+                <select id="book-service" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood"></select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="book-stylist" class="block text-sm font-semibold text-stone-800 mb-1.5">2. Profesional</label>
+                <select id="book-stylist" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood">
+                  <option value="Maribel">Maribel (Estilista Principal)</option>
+                  <option value="Cualquier disponible">Cualquier estilista disponible</option>
+                </select>
+              </div>
+              <div>
+                <label for="book-date" class="block text-sm font-semibold text-stone-800 mb-1.5">3. Fecha (Lun–Dom)</label>
+                <input id="book-date" type="date" required class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood">
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-sm font-semibold text-stone-800 mb-2">Bloque horario disponible (09:00 a 19:00)</span>
+              <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 pt-2 border-t border-stone-200">
+              <div>
+                <label for="book-name" class="block text-sm font-semibold text-stone-800 mb-1.5">4. Tu nombre</label>
+                <input id="book-name" type="text" required placeholder="Ej. Camila Rojas" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood">
+              </div>
+              <div>
+                <label for="book-phone" class="block text-sm font-semibold text-stone-800 mb-1.5">Teléfono / WhatsApp</label>
+                <input id="book-phone" type="tel" required placeholder="+56 9 1234 5678" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood">
+              </div>
+              <div>
+                <label for="book-email" class="block text-sm font-semibold text-stone-800 mb-1.5">Correo electrónico</label>
+                <input id="book-email" type="email" required placeholder="camila@correo.cl" class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-espresso focus:outline-none focus:ring-2 focus:ring-rosewood">
+              </div>
+            </div>
+
+            <div class="bg-sand/70 rounded-xl p-4 text-sm text-stone-700 flex items-start gap-3">
+              <input id="book-policy" type="checkbox" checked class="mt-1 w-4 h-4 accent-rosewood shrink-0">
+              <label for="book-policy">
+                Acepto las <strong>políticas de reserva y cuidados previos</strong>: avisar con al menos 24 horas para reagendar, tolerancia máxima de 15 minutos y acudir con cabello limpio si el servicio incluye diagnóstico de color o alisado.
+              </label>
+            </div>
+
+            <div id="booking-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm font-medium"></div>
+
+            <button type="submit" class="w-full touch-target py-3.5 rounded-full bg-rosewood hover:bg-rosewoodDark text-white font-semibold text-base transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5"></i>
+              <span>Confirmar Reserva</span>
+            </button>
+          </form>
+
+          <div id="booking-confirmation" class="hidden space-y-5 py-4">
+            <div class="flex items-center gap-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0"></i>
+              <div>
+                <div class="font-bold text-base">¡Solicitud de cita registrada!</div>
+                <div class="text-sm">Guarda tu código de referencia y confirma por WhatsApp si deseas recordatorio directo.</div>
+              </div>
+            </div>
+            <div id="booking-summary" class="bg-sand/60 rounded-xl p-5 space-y-2 text-sm text-stone-800"></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a id="booking-wa-link" href="https://wa.me/56937378441" target="_blank" rel="noopener noreferrer" class="touch-target flex-1 py-3 px-5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-center inline-flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Enviar resumen por WhatsApp</span>
+              </a>
+              <button id="new-booking-btn" type="button" class="touch-target py-3 px-5 rounded-full border border-stone-300 hover:bg-sand text-espresso font-semibold">
+                Agendar otra hora
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Módulos Opcionales: Gift Cards, Políticas y FAQ -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Valor Agregado</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Gift Cards y Cuidados Previos</h2>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-espresso">Tarjeta de Regalo Digital</h3>
+              <i data-lucide="gift" class="w-5 h-5 text-rosewood"></i>
+            </div>
+            <p class="text-sm text-stone-700">
+              Regala una sesión de Alisado Fotónico, hidratación profunda o cambio de look en Melipilla. Se coordina por WhatsApp y se entrega en formato digital lista para regalar.
+            </p>
+            <div class="grid grid-cols-3 gap-2 text-center text-sm font-semibold">
+              <span class="py-2 rounded-lg bg-sand text-espresso">$25.000</span>
+              <span class="py-2 rounded-lg bg-sand text-espresso">$45.000</span>
+              <span class="py-2 rounded-lg bg-sand text-espresso">$70.000</span>
+            </div>
+            <a href="https://wa.me/56937378441?text=Hola%2C%20me%20interesa%20comprar%20una%20Gift%20Card%20de%20Peluquer%C3%ADa%20Tu%20Estilo." target="_blank" rel="noopener noreferrer" class="touch-target w-full py-2.5 rounded-full border border-rosewood text-rosewood hover:bg-rosewood hover:text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+              <span>Solicitar Gift Card por WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="bg-sand/70 rounded-2xl p-6 space-y-3">
+            <h3 class="font-bold text-base text-espresso flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-rosewood"></i>
+              <span>Cuidados previos a tu cita</span>
+            </h3>
+            <ul class="text-sm text-stone-700 space-y-2 list-disc pl-5">
+              <li>Para diagnósticos de color o alisados, acude idealmente con cabello limpio y sin aceites pesados.</li>
+              <li>Tolerancia máxima de atraso: 15 minutos para respetar el bloque de la siguiente clienta.</li>
+              <li>Reagendamientos o cancelaciones: avisar con al menos 24 horas de anticipación.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso mb-6">Preguntas Frecuentes</h2>
+          <div id="faq-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Ubicación, Horarios y Mapa Interactivo -->
+    <section id="ubicacion" class="bg-white border-t border-stone-200 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <p class="text-sm font-semibold text-rosewood uppercase tracking-wider mb-1">Cómo Llegar</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso">Ubicación, Horarios y Contacto</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-3 text-sm text-stone-700">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-rosewood shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-espresso text-base">Florencio Astudillo 728, 9590104 Melipilla</div>
+                  <p class="text-stone-600 mt-0.5">Región Metropolitana, Chile. Sector residencial tranquilo a minutos del centro de Melipilla.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-rosewood shrink-0"></i>
+                <a href="tel:+56937378441" class="font-semibold text-espresso hover:text-rosewood">+56 9 3737 8441</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="wifi" class="w-5 h-5 text-rosewood shrink-0"></i>
+                <span>Wi-Fi gratuito, baño habilitado, pagos con débito y NFC sin contacto.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="https://maps.google.com/maps?cid=18405108680627345519" target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-2.5 rounded-full bg-espresso hover:bg-stone-800 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                <span>Abrir en Google Maps</span>
+              </a>
+              <a href="https://waze.com/ul?ll=-33.6855,-71.2146&navigate=yes" target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-2.5 rounded-full border border-stone-300 hover:bg-sand text-espresso text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                <i data-lucide="compass" class="w-4 h-4 text-sky-700"></i>
+                <span>Ir con Waze</span>
+              </a>
+            </div>
+
+            <div class="border border-stone-200 rounded-xl overflow-hidden">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-sand text-espresso font-semibold">
+                  <tr>
+                    <th class="px-4 py-2.5">Día</th>
+                    <th class="px-4 py-2.5 text-right">Horario de atención</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 text-stone-700">
+                  <tr><td class="px-4 py-2">Lunes a Viernes</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
+                  <tr><td class="px-4 py-2">Sábado</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
+                  <tr><td class="px-4 py-2">Domingo</td><td class="px-4 py-2 text-right font-medium">09:00 – 19:00</td></tr>
+                </tbody>
+              </table>
+              <div class="bg-stone-50 px-4 py-2 text-xs text-stone-500 border-t border-stone-200">
+                * En días festivos irrenunciables confirmar disponibilidad por WhatsApp.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="salon-map" class="w-full h-[340px] sm:h-[400px] rounded-2xl border border-stone-200 overflow-hidden bg-stone-100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-espresso text-stone-400 py-8 border-t border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>© 2026 Peluquería Tu Estilo · Florencio Astudillo 728, Melipilla</div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.facebook.com/peluqueriatuestilomelipilla/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook</a>
+        <a href="https://maps.google.com/maps?cid=18405108680627345519" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Google Maps</a>
+        <a href="https://wa.me/56937378441" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (escritorio y tablet) -->
+  <a href="https://wa.me/56937378441?text=Hola%2C%20vengo%20desde%20la%20p%C3%A1gina%20web%20de%20Peluquer%C3%ADa%20Tu%20Estilo%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20servicio." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 touch-target items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Barra fija inferior móvil accesible con el pulgar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-stone-200 px-3 py-2 flex items-center gap-2 shadow-lg">
+    <a href="#reservar" class="flex-1 touch-target rounded-full bg-rosewood text-white text-sm font-semibold flex items-center justify-center gap-1.5">
+      <i data-lucide="calendar-check" class="w-4 h-4"></i>
+      <span>Reservar Hora</span>
+    </a>
+    <a href="https://wa.me/56937378441?text=Hola%2C%20vengo%20desde%20la%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20servicio." target="_blank" rel="noopener noreferrer" class="flex-1 touch-target rounded-full bg-emerald-700 text-white text-sm font-semibold flex items-center justify-center gap-1.5">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[4/3] bg-stone-100">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
+        <button id="lightbox-close" type="button" aria-label="Cerrar vista ampliada" class="touch-target absolute top-3 right-3 rounded-full bg-white/95 text-espresso p-2 shadow">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 id="lightbox-title" class="font-bold text-lg text-espresso"></h3>
+          <p id="lightbox-desc" class="text-sm text-stone-600 mt-0.5"></p>
+        </div>
+        <button id="lightbox-book-btn" type="button" class="touch-target px-5 py-2.5 rounded-full bg-rosewood hover:bg-rosewoodDark text-white text-sm font-semibold shrink-0">
+          Solicitar estilo similar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
