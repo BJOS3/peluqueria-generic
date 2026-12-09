@@ -1,4 +1,4 @@
-# Sitio Web — Peluquería Tu Estilo (Melipilla)
+# Sitio Web — Peluquería 
 
 ## Estructura del proyecto
 - `index.html`: Estructura semántica, metadatos SEO locales (`Schema.org` HairSalon) y maquetación Mobile-First.
