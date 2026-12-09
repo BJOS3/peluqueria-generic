@@ -4,7 +4,7 @@
  * directamente aquí sin tocar la lógica de la aplicación en js/app.js.
  */
 const SALON_CONFIG = {
-  whatsappNumber: '56937378441',
+  whatsappNumber: '569xxxxxxxx',
   categories: [
     { id: 'alisados', label: 'Alisados' },
     { id: 'corte', label: 'Corte' },
